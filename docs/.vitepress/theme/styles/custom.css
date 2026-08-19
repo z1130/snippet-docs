@@ -1,0 +1,29 @@
+/* 首页 hero 渐变标题与 logo 光晕，品牌色对齐 favicon 的蓝色 */
+:root {
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #2563eb 30%, #7c3aed);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #2563eb 50%, #7c3aed 50%);
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+/* 构建期会为图片注入 width/height 属性用于防布局偏移，
+   窄容器下宽度被 max-width 压缩时高度需随宽度等比缩放，否则会拉伸变形 */
+.vp-doc img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 桌面端去掉 hero text 后左侧文字块很矮，大 logo 上下超出文字块、
+   视觉上顶到导航栏；缩小 logo、光晕调淡并整体下移，与文字块视觉对齐 */
+@media (min-width: 960px) {
+  .VPHero .image {
+    margin-top: 48px;
+  }
+  .VPHero .image-src {
+    max-width: 200px;
+    max-height: 200px;
+  }
+  .VPHero .image-bg {
+    opacity: 0.55;
+  }
+}
