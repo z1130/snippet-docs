@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { imageDimensions } from './plugins/image-dimensions'
+import { buildSidebar } from './sidebar'
 
 const base = '/snippet-docs/'
 
@@ -36,6 +37,7 @@ export default defineConfig({
   appearance: true,
   title: 'SnippetDocs',
   description: '代码片段、配置备忘与学习笔记',
+  sitemap: { hostname: 'https://z1130.github.io/snippet-docs/' },
   markdown: {
     codeCopyButtonTitle: '复制代码',
     // 为本地图片注入真实宽高 + 懒加载，避免锚点定位后布局偏移
@@ -66,119 +68,7 @@ export default defineConfig({
       linkText: '返回首页',
       linkLabel: '返回首页',
     },
-    sidebar: {
-      '/snippets/': [
-        {
-          text: '工程化',
-          collapsed: false,
-          items: [
-            { text: '打包时自定义输入版本号', link: '/snippets/engineering/version-input' },
-            { text: '控制台打印版本打包时间', link: '/snippets/engineering/version-time' },
-            { text: '动态配置 API 地址', link: '/snippets/dynamic-config' },
-          ],
-        },
-        {
-          text: '移动端',
-          collapsed: false,
-          items: [
-            { text: 'SQLite 本地数据库封装', link: '/snippets/mobile/sqlite' },
-            { text: '获取 APK 签名公钥（模数）', link: '/snippets/mobile/apk-certificate' },
-            { text: 'tabs 切换组件（滑动定位）', link: '/snippets/mobile/uni-tabs' },
-            { text: 'loading 加载组件', link: '/snippets/mobile/uni-loading' },
-          ],
-        },
-        {
-          text: 'JS',
-          collapsed: false,
-          items: [
-            { text: '对象方法', link: '/snippets/js/object' },
-            { text: '数组方法', link: '/snippets/js/array' },
-            { text: '数字方法', link: '/snippets/js/number' },
-            { text: '函数节流与防抖', link: '/snippets/js/throttle-debounce' },
-            { text: '深拷贝', link: '/snippets/js/deep-clone' },
-            { text: '树形结构与数组互转', link: '/snippets/js/tree-array' },
-            { text: '日期时间方法', link: '/snippets/js/date' },
-            { text: 'Base64 加解密', link: '/snippets/js/base64' },
-            { text: 'GetQueryString 传值', link: '/snippets/js/query-string' },
-            { text: '控制台带样式打印', link: '/snippets/js/console-style' },
-            { text: 'WebSocket 长连接', link: '/snippets/js/websocket' },
-            { text: 'flexible.js', link: '/snippets/js/flexible-js' },
-          ],
-        },
-        {
-          text: 'CSS',
-          collapsed: false,
-          items: [
-            { text: '居中一个元素', link: '/snippets/css/center-div' },
-            { text: '网格布局示例', link: '/snippets/css/grid-layout' },
-            { text: 'CSS 选择符运用', link: '/snippets/css/selectors' },
-            { text: '文字溢出省略号', link: '/snippets/css/text-ellipsis' },
-            { text: '导航栏毛玻璃虚化', link: '/snippets/css/nav-frosted' },
-            { text: 'label 文字两端对齐', link: '/snippets/css/label-justify' },
-            { text: 'CSS 画三角形', link: '/snippets/css/triangle' },
-            { text: '图片滤镜效果', link: '/snippets/css/image-filter' },
-            { text: '一行 CSS 适配 rem', link: '/snippets/css/rem-adapt' },
-            { text: 'normalize.css', link: '/snippets/css/normalize-css' },
-            { text: '圆环发散效果', link: '/snippets/css/circle-ripple' },
-            { text: '搜索框聚焦自动变长', link: '/snippets/css/search-expand' },
-            { text: '大屏自适应缩放框架', link: '/snippets/css/screen-scale' },
-          ],
-        },
-        {
-          text: 'HTML',
-          collapsed: false,
-          items: [
-            { text: '禁止页面的部分操作', link: '/snippets/html/disable-page-actions' },
-          ],
-        },
-      ],
-      '/notes/': [
-        {
-          text: '前端',
-          collapsed: false,
-          items: [
-            { text: 'HTML + CSS', link: '/notes/frontend/html-css' },
-            { text: 'SASS', link: '/notes/frontend/sass' },
-            { text: 'Vue3', link: '/notes/frontend/vue' },
-            { text: 'Nuxt', link: '/notes/frontend/nuxt' },
-          ],
-        },
-        {
-          text: '服务端',
-          collapsed: false,
-          items: [
-            { text: 'Nodejs', link: '/notes/server/nodejs' },
-            { text: 'Python', link: '/notes/server/python' },
-            { text: 'JavaSE', link: '/notes/java/javase' },
-            { text: 'Linux', link: '/notes/server/linux' },
-            { text: 'Redis', link: '/notes/server/redis' },
-          ],
-        },
-        {
-          text: '数据库',
-          collapsed: false,
-          items: [{ text: 'MySQL', link: '/notes/database/mysql' }],
-        },
-        {
-          text: 'AI',
-          collapsed: false,
-          items: [{ text: 'AI', link: '/notes/ai/ai' }],
-        },
-      ],
-      '/configs/': [
-        {
-          text: '配置',
-          items: [
-            { text: 'Vite', link: '/configs/vite' },
-            { text: 'Iconify 图标按需引入', link: '/configs/iconify' },
-            { text: 'Axios', link: '/configs/axios' },
-            { text: 'Nginx', link: '/configs/nginx' },
-            { text: 'cssrem', link: '/configs/cssrem' },
-            { text: 'Prettier', link: '/configs/prettier' },
-          ],
-        },
-      ],
-    },
+    sidebar: buildSidebar(),
     search: {
       provider: 'local',
       options: {

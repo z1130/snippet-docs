@@ -1,6 +1,7 @@
 {
   "name": "snippet-docs",
   "private": true,
+  "packageManager": "pnpm@11.20.0",
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
@@ -8,6 +9,8 @@
   },
   "devDependencies": {
     "image-size": "^2.0.2",
+    "markdown-it": "^15.0.2",
+    "sharp": "^0.35.4",
     "vitepress": "^1.6.4",
     "vue": "^3.5.41"
   }
