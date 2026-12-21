@@ -1,7 +1,7 @@
 ### 邮件服务
 ```yaml
-user: zhyun1130@foxmail.com
-pass: rcrissxwjhvobbdf
+user: <your-email@example.com>
+pass: <your-smtp-auth-code>
 ```
 
 ```javascript
