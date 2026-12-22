@@ -2,31 +2,31 @@
 
 ### 选择器
 #### 后代选择器
-<img src="./assets/1689756853720-f05bc829-28c6-4045-8623-4868d2299988.png" width="618">
+<img src="./assets/1689756853720-f05bc829-28c6-4045-8623-4868d2299988.webp" width="618">
 
 #### 子代选择器
-<img src="./assets/1689756868144-c14b711f-3fe8-48db-a314-c2f0c0c8ba0f.png" width="613">
+<img src="./assets/1689756868144-c14b711f-3fe8-48db-a314-c2f0c0c8ba0f.webp" width="613">
 
 #### 兄弟选择器
-<img src="./assets/1689756878325-524425ce-0db2-4c9f-b887-7a2f495e8978.png" width="605">
+<img src="./assets/1689756878325-524425ce-0db2-4c9f-b887-7a2f495e8978.webp" width="605">
 
 #### 属性选择器
-<img src="./assets/1689756888775-28032811-6e28-435c-9b9d-5ef33b2e025c.png" width="601">
+<img src="./assets/1689756888775-28032811-6e28-435c-9b9d-5ef33b2e025c.webp" width="601">
 
 #### 伪类选择器
-<img src="./assets/1689756989973-e0181420-6224-490d-ae46-de6a3fb2e418.png" width="610">
+<img src="./assets/1689756989973-e0181420-6224-490d-ae46-de6a3fb2e418.webp" width="610">
 
-<img src="./assets/1689756995587-001e807c-b757-457f-89b8-d325234b85ce.png" width="572">
+<img src="./assets/1689756995587-001e807c-b757-457f-89b8-d325234b85ce.webp" width="572">
 
-<img src="./assets/1689757001356-6e4f3db3-2514-4655-90c5-efde3a1a2ef8.png" width="561">
+<img src="./assets/1689757001356-6e4f3db3-2514-4655-90c5-efde3a1a2ef8.webp" width="561">
 
 #### 伪元素选择器
-<img src="./assets/1689757013728-345338a1-10b4-403e-9a94-a917f580739b.png" width="610">
+<img src="./assets/1689757013728-345338a1-10b4-403e-9a94-a917f580739b.webp" width="610">
 
 ### 选择器的优先级（权重）
-<img src="./assets/1695345376367-d35aac50-b7b5-484a-9a78-9457edebafa8.png" width="546">
+<img src="./assets/1695345376367-d35aac50-b7b5-484a-9a78-9457edebafa8.webp" width="546">
 
-<img src="./assets/1695345747522-2157e831-f634-4daf-a02e-c1c71852f144.png" width="554">
+<img src="./assets/1695345747522-2157e831-f634-4daf-a02e-c1c71852f144.webp" width="554">
 
 ### 元素之间的空白问题
 **产生原因：**
@@ -95,7 +95,7 @@
 ### 多列布局
 **作用：** 专门用于实现类似于报纸的布局
 
-<img src="./assets/1696317385120-1075ba03-bf8d-4542-b951-73c136aa233a.png" width="612">
+<img src="./assets/1696317385120-1075ba03-bf8d-4542-b951-73c136aa233a.webp" width="612">
 
 **属性：**
 

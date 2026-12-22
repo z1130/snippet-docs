@@ -268,9 +268,9 @@ const markdownStr =
 }
 ```
 
-自定义样式前：<img src="./assets/1775549885969-63b38195-924d-45f2-95ae-e5f221e5bc38.png" width="151" style="display:inline">
+自定义样式前：<img src="./assets/1775549885969-63b38195-924d-45f2-95ae-e5f221e5bc38.webp" width="151" style="display:inline">
 
-自定义样式后：<img src="./assets/1775549947324-b3513273-0b5b-40ac-a313-060d0ea77f52.png" width="146" style="display:inline">
+自定义样式后：<img src="./assets/1775549947324-b3513273-0b5b-40ac-a313-060d0ea77f52.webp" width="146" style="display:inline">
 
 ### 流式传输SSE
 
