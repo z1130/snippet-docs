@@ -84,7 +84,7 @@ coroutine_object = work()
 #   3.启动事件循环。
 # 注意：asyncio.run 会阻塞当前线程，直到任务执行完毕，并返回该任务 return 的最终结果。
 result = asyncio.run(coroutine_object)
-print(result)
+print(result)  # 工作结果
 ```
 
 ## await 关键字
@@ -114,7 +114,7 @@ async def work():
     print('work执行中......')
     # await去等待一个协程对象（靠asyncio.sleep方法，返回一个协程对象）
     res = await asyncio.sleep(2)
-    print(res)
+    print(res)  # None
     print('work结束')
     return '工作结果'
 
@@ -122,12 +122,12 @@ async def main():
     print('main开始')
     # await去等待一个协程对象（靠自己去编写协程函数，随后调用该函数来得到协程对象）
     res = await work()
-    print(res)
+    print(res)  # 工作结果
     print('main结束')
     return 'main的返回值'
 
 result = asyncio.run(main())
-print(result)
+print(result)  # main的返回值
 ```
 
 ## 多个任务同步执行
@@ -158,22 +158,22 @@ async def main():
 
     # 此处会等待coroutine1执行完成
     res1 = await coroutine1
-    print(res1)
+    print(res1)  # work1的返回值
 
     # 等待上面的coroutine1完成后，再等待coroutine2完成
     res2 = await coroutine2
-    print(res2)
+    print(res2)  # work2的返回值
 
     # 等待上面的coroutine2完成后，再等待coroutine3完成
     res3 = await coroutine3
-    print(res3)
+    print(res3)  # work3的返回值
 
     print('main结束', time.time() - start)
     return '我是main的返回值'
 
 # 将协程对象交给事件循环
 result = asyncio.run(main())
-print(result)
+print(result)  # 我是main的返回值
 ```
 
 ## 多个任务异步执行
@@ -205,22 +205,22 @@ async def main():
 
     # 此处会等待task1执行完成
     res1 = await task1
-    print(res1)
+    print(res1)  # work1的返回值
 
     # 等待上面的task1完成后，再等待task2完成
     res2 = await task2
-    print(res2)
+    print(res2)  # work2的返回值
 
     # 等待上面的task2完成后，再等待task3完成
     res3 = await task3
-    print(res3)
+    print(res3)  # work3的返回值
 
     print('main结束', time.time() - start)
     return '我是main的返回值'
 
 # 将协程对象交给事件循环
 result = asyncio.run(main())
-print(result)
+print(result)  # 我是main的返回值
 ```
 
 ## asyncio.gather
@@ -247,14 +247,14 @@ async def main():
 
     # 把多个协程对象同时丢给事件循环，并在全部执行完后，一次性拿到所有结果。
     result = await asyncio.gather(work(1, 2), work(2, 2), work(3, 2))
-    print(result)
+    print(result)  # ['work1的返回值', 'work2的返回值', 'work3的返回值']
 
     print('main结束', time.time() - start)
     return '我是main的返回值'
 
 # 将协程对象交给事件循环
 result = asyncio.run(main())
-print(result)
+print(result)  # 我是main的返回值
 ```
 
 ## 下载图片案例

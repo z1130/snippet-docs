@@ -148,8 +148,8 @@ print(p1.name)
 
 ```python
 # 通过 实例.__dict__ 可以查看实例身上的所有属性
-print(p1.__dict__)
-print(p2.__dict__)
+print(p1.__dict__)  # {'name': '阿三', 'age': 18, 'gender': '男'}
+print(p2.__dict__)  # {'name': '李四', 'age': 22, 'gender': '女'}
 ```
 
 5️⃣在实例创建完毕后，也可以通过 **`实例.属性名 = 值`** 的形式，给实例追加属性。
@@ -157,15 +157,15 @@ print(p2.__dict__)
 ```python
 # 实例创建完毕后，依然可以通过 实例.属性名 = 值 去给实例追加属性
 p1.address = '北京昌平宏福科技园'
-print(p1.__dict__)
+print(p1.__dict__)  # {'name': '阿三', 'age': 18, 'gender': '男', 'address': '北京昌平宏福科技园'}
 ```
 
 6️⃣通过`type()` 函数，可以查看某个实例对象，是由哪个类创建出来的。
 
 ```python
 # 通过type函数，可以查看某个实例对象，是由哪个类创建出来的
-print(type(p1))
-print(type(p2))
+print(type(p1))  # <class '__main__.Person'>
+print(type(p2))  # <class '__main__.Person'>
 ```
 
 ### **自定义方法（行为）**
@@ -214,7 +214,7 @@ def speak():
 p1.speak = speak
 print(Person.__dict__)
 print(p1.__dict__)
-print(p2.__dict__)
+print(p2.__dict__)  # {'name': '李四', 'age': 22, 'gender': '女'}
 p1.speak()
 ```
 
@@ -321,10 +321,10 @@ p2 = Person('李四', 22, '女')
 # 注意点：进行【实例.属性名 = 值】操作时，只会对实例自身的属性起作用，不会影响类属性
 p1.planet = '火星'
 print(Person.__dict__)
-print(p1.__dict__)
-print(p2.__dict__)
+print(p1.__dict__)  # {'name': '张三', 'gender': '男', 'age': 18, 'planet': '火星'}
+print(p2.__dict__)  # {'name': '李四', 'gender': '女', 'age': 22}
 print(p1.planet)
-print(p2.planet)
+print(p2.planet)  # 地球
 ```
 
 ## 实例方法、类方法、静态方法
@@ -366,8 +366,8 @@ p1 = Person('张三', 18, '男')
 p2 = Person('李四', 22, '女')
 
 print(Person.__dict__)
-print(p1.__dict__)
-print(p2.__dict__)
+print(p1.__dict__)  # {'name': '张三', 'age': 18, 'gender': '男'}
+print(p2.__dict__)  # {'name': '李四', 'age': 22, 'gender': '女'}
 
 # 通过实例调用实例方法
 p1.speak('你好')
@@ -472,11 +472,14 @@ print(p4.__dict__)
 :::
 
 ```python
+from datetime import datetime
+
 # 定义一个Person类
 class Person:
-    # *******************************
-    # *******************************
-    # *******************************
+    def __init__(self, name, age, gender):
+        self.name = name
+        self.age = age
+        self.gender = gender
 
     # 静态方法
     # 使用 @staticmethod 装饰过的方法，就叫：静态方法，静态方法也是保存在类身上的
@@ -639,14 +642,14 @@ p1 = Person('张三', 18, '男')
 s1 = Student('李华', 12, '男', '2025001', '初二')
 
 # 方法1：isinstance(instance, Class)，作用：判断某个对象是否为指定类或其子类的实例
-print(isinstance(s1, Student))
-print(isinstance(p1, Person))
-print(isinstance(s1, Person))
-print(isinstance(p1, Student))
+print(isinstance(s1, Student))  # True
+print(isinstance(p1, Person))  # True
+print(isinstance(s1, Person))  # True
+print(isinstance(p1, Student))  # False
 
 # 方法2：issubclass(Class1, Class2)，作用：判断某个类是否是另一个类的子类
-print(issubclass(Student, Person))
-print(issubclass(Person, Student))
+print(issubclass(Student, Person))  # True
+print(issubclass(Person, Student))  # False
 ```
 
 ### 多重继承
@@ -693,14 +696,14 @@ class Student(Person, Worker):
 
 # 创建Student实例对象
 s1 = Student('张三', 18, '男', '2025001', '初二', '麦当劳')
-print(s1.__dict__)
+print(s1.__dict__)  # {'name': '张三', 'age': 18, 'gender': '男', 'company': '麦当劳', 'stu_id': '2025001', 'grade': '初二'}
 s1.speak()
 s1.do_work()
 s1.study()
 
 # 类的__mro__属性：用于记录属性和方法的查找顺序
 # 通过实例去查找属性或方法时，会现在实例自身上寻找，如果没有，就按照__mro__中所记录的顺序去查找
-print(Student.__mro__)
+print(Student.__mro__)  # (<class '__main__.Student'>, <class '__main__.Person'>, <class '__main__.Worker'>, <class 'object'>)
 ```
 
 ## 权限控制
@@ -746,8 +749,8 @@ print(p1._age)
 # print(p1.__idcard)
 
 # 扩展：Python保护【私有属性】的方式，是重命名，例如：__idcard属性，会被重命名为：_Person__idcard
-print(p1.__dict__)
-print(p1._Person__idcard)
+print(p1.__dict__)  # {'name': '张三', '_age': 18, '_Person__idcard': '110101199001011234'}
+print(p1._Person__idcard)  # 110101199001011234
 ```
 
 ### getter 与 setter
@@ -792,7 +795,7 @@ class Person:
 
 p1 = Person('张三', 18, '110101199001011234')
 print(p1.age)
-print(p1.idcard)
+print(p1.idcard)  # 110101********1234
 
 # 测试修改age
 p1._age = 19
@@ -853,20 +856,20 @@ class Person:
 
     # __getattr__方法，执行时机：当访问了对象不存在的属性时
     def __getattr__(self, item):
-        print(f'您访问的{item}属性，不存在！')
+        print(f'您访问的{item}属性，不存在！')  # 您访问的address属性，不存在！
 
 # 创建Person实例
 p1 = Person('张三', 18, '男')
 p2 = Person('李四', 22, '女')
 
 # 测试代码
-print(p1)
-print(str(p1))
-print(len(p1))
-print(p1 < p2)
-print(p1 > p2)
-print(p1 == p2)
-print(p1.address)
+print(p1)  # 姓名：张三， 年龄：18， 性别：男
+print(str(p1))  # 姓名：张三， 年龄：18， 性别：男
+print(len(p1))  # 3
+print(p1 < p2)  # True
+print(p1 > p2)  # False
+print(p1 == p2)  # False
+print(p1.address)  # None
 ```
 
 ## object 类
@@ -877,7 +880,7 @@ print(p1.address)
 | 方法名           | 作用简述                        |
 | ---------------- | ------------------------------- |
 | `__init__(self)` | 在对实例对象初始化时调用        |
-| `__str__(self)`  | `print(obj)`或 `int(obj)`时调用 |
+| `__str__(self)`  | `print(obj)`或 `str(obj)`时调用 |
 | `__class__`      | 返回对象所属的类                |
 | ......           |                                 |
 

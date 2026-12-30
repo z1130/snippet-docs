@@ -80,7 +80,7 @@ BaseException
 │    ├── IndexError
 │    └── KeyError
 ├── MemoryError
-├── NameErrorburu
+├── NameError
 │    └── UnboundLocalError
 ├── OSError
 │    ├── BlockingIOError
@@ -193,11 +193,11 @@ print('*******我是后续的其它逻辑2*******')
 ### 4️⃣验证异常类之间的继承关系
 
 ```python
-print(issubclass(ZeroDivisionError, ArithmeticError))
-print(issubclass(ZeroDivisionError, Exception))
-print(issubclass(ValueError, Exception))
-print(issubclass(KeyboardInterrupt, Exception))
-print(issubclass(KeyboardInterrupt, BaseException))
+print(issubclass(ZeroDivisionError, ArithmeticError))  # True
+print(issubclass(ZeroDivisionError, Exception))  # True
+print(issubclass(ValueError, Exception))  # True
+print(issubclass(KeyboardInterrupt, Exception))  # False
+print(issubclass(KeyboardInterrupt, BaseException))  # True
 ```
 
 ### ️5️⃣多个 except
@@ -279,7 +279,7 @@ print('*******我是后续的其它逻辑2*******')
 1. `try`：尝试去做可能会出现异常的事情。
 2. `except`：出现异常时的处理（出现异常时怎么补救）。
 3. `else`：如果一切顺利（没有异常出现）要做的事。
-4. `finall`：无论有没有异常，都要做的事。
+4. `finally`：无论有没有异常，都要做的事。
 
 :::
 
@@ -381,5 +381,5 @@ def check_school_name(name):
 try:
     check_school_name('atguiguuuuuuuuuuuuuuu')
 except SchoolNameError as e:
-    print(f'程序异常：{e}')
+    print(f'程序异常：{e}')  # 程序异常：【校名异常】学校名过长
 ```

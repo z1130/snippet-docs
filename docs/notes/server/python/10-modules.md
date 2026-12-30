@@ -231,10 +231,10 @@ print(time.strftime('%H:%M:%S'))
 print(time.strftime('%p %I:%M:%S'))
 
 # 开平方
-print(math.sqrt(4))
+print(math.sqrt(4))  # 2.0
 
 # 取绝对值
-print(math.fabs(-11.2))
+print(math.fabs(-11.2))  # 11.2
 
 # 获取Python解释器的版本
 print(sys.version)
@@ -440,13 +440,12 @@ trade.pay.wechat_pay()
 
 ```plain
 └── trade/
-    └── hello/
-         ├── __init__.py
-         └── h1.py
     ├── __init__.py
     ├── order.py
-    └── pay.py
-    └── demo.py
+    ├── pay.py
+    └── hello/
+        ├── __init__.py
+        └── h1.py
 ```
 
 `h1`模块内容如下：

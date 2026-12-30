@@ -114,7 +114,7 @@ weight = 65.2
 
 4️⃣**示例代码**
 
-使用`weight`变量存储体重值，并在后续代码中，多次使用`weigth`变量。
+使用`weight`变量存储体重值，并在后续代码中，多次使用`weight`变量。
 
 ```python
 weight = 65.2
@@ -436,7 +436,7 @@ result3 = type(weight)
 
 # 打印这三个数据类型
 print(result1)  # <class 'str'>
-print(result2)  # <class 'str'>
+print(result2)  # <class 'int'>
 print(result3)  # <class 'float'>
 ```
 
@@ -449,7 +449,7 @@ weight = 72.5
 
 # 打印这三个数据类型
 print(type(name))  # <class 'str'>
-print(type(age))  # <class 'str'>
+print(type(age))  # <class 'int'>
 print(type(weight))  # <class 'float'>
 ```
 
@@ -554,7 +554,7 @@ one_mg = 1E-3  # 1乘以10的-3次方。
 | 单引号     | `'你好，尚硅谷'`      | 单行字符串（不能直接换行，换行需要使用圆括号） |
 | 双引号     | `"你好，尚硅谷"`      |                                                |
 | 三个单引号 | `'''你好，尚硅谷'''`  | 多行字符串（可以直接换行）                     |
-| 三个双引号 | `"""你好，尚硅谷""""` |                                                |
+| 三个双引号 | `"""你好，尚硅谷"""` |                                                |
 
 下面代码所表示的都是字符串：
 
@@ -681,10 +681,10 @@ print('67%\r68%')
 # 使用 \t 表示水平制表符（让光标跳转到下一个制表位）
 # 一个制表位到底是几位，是不确定的，但我们可以通过在字符串后面加.expandtabs()来指定位数。
 print('1234123412341234')
-print('ab\tcd.expandtabs(4)')
-print('abc\td.expandtabs(4)')
-print('abcd\ta.expandtabs(4)')
-print('我是\t中文.expandtabs(4)')
+print('ab\tcd'.expandtabs(4))
+print('abc\td'.expandtabs(4))
+print('abcd\ta'.expandtabs(4))
+print('我是\t中文'.expandtabs(4))
 
 print('12341234123412341234')
 print('姓名\t性别\t年龄')
@@ -767,46 +767,45 @@ print(price)
 ```
 
 ```python
-age = 18
-
 # 加法复合运算符
+age = 18
 age += 1  # 等价于：age = age + 1
-print(age)
+print(age)  # 19
 
 # 减法复合运算符
 age = 18
 age -= 1  # 等价于：age = age - 1
-print(age)
+print(age)  # 17
 
 # 乘法复合运算符
 price = 100
 discount = 0.8
 price *= discount  # 等价于：price = price * discount
-print(price)
+print(price)  # 80.0
 
 # 除法复合运算符
 pay = 100
 num = 5
 pay /= 5  # 等价于：pay = pay / num
-print(pay)
+print(pay)  # 20.0
 
 # 取整赋值运算符
 apple = 31
 num = 14
 apple //= num  # 等价于：apple = apple // num
-print(apple)
+print(apple)  # 2
 
 # 取模赋值运算符
 seconds = 386
 minutes = 60
 seconds %= minutes  # 等价于：seconds = seconds % minutes
-print(seconds)
+print(seconds)  # 26
 
 # 指数赋值运算符
 a = 2
 b = 3
 a **= b  # 等价于：a = a ** b
-print(a)
+print(a)  # 8
 ```
 
 ### **比较运算符**
@@ -826,51 +825,51 @@ a = 5
 b = 7
 c = '5'
 result = a == c
-print(result)
+print(result)  # False
 
 # 使用!=判断左右两侧是否不等
 a = 5
 b = 7
 c = '5'
 result = a != c
-print(result)
+print(result)  # True
 
 # 使用>判断左侧是否大于右侧
 a = 9
 b = 7
 c = '5'
 result = a > b
-print(result)
+print(result)  # True
 
 # 使用<判断左侧是否小于右侧
 a = 3
 b = 7
 c = '5'
 result = a < b
-print(result)
+print(result)  # True
 
 # 使用>=判断左侧是否大于等于右侧
 a = 6
 b = 7
 c = '5'
 result = a >= b
-print(result)
+print(result)  # False
 
 # 使用<=判断左侧是否小于等于右侧
 a = 9
 b = 7
 c = '5'
 result = a <= b
-print(result)
+print(result)  # False
 
 # 以上这些比较运算符，同样适用于字符串
 msg1 = 'abc'
 msg2 = 'abc666'
-print(msg1 == msg2)
+print(msg1 == msg2)  # False
 
 msg1 = 'abc'
 msg2 = 'abc'
-print(msg1 != msg2)
+print(msg1 != msg2)  # False
 ```
 
 ::: info
@@ -898,12 +897,12 @@ print(msg1 != msg2)
 
 ```python
 # 使用ord()查看指定字符的Unicode编码
-print(ord('a'))
-print(ord('我'))
+print(ord('a'))  # 97
+print(ord('我'))  # 25105
 
 # 使用chr()将Unicode编码转为字符
-print(chr(97))
-print(chr(25105))
+print(chr(97))  # a
+print(chr(25105))  # 我
 
 msg1 = 'abc'
 msg2 = 'xyz'
@@ -911,7 +910,7 @@ msg3 = '我爱你'
 msg4 = '中国'
 msg5 = 'abc'
 msg6 = 'abcdef'
-print(msg3 <= msg1)
+print(msg3 <= msg1)  # False
 ```
 
 ### 布尔类型
@@ -940,10 +939,10 @@ b = False
 c = 5 > 3
 d = 7 < 2
 
-print(type(a), a)  # True
-print(type(b), b)  # Flase
-print(type(c), c)  # True
-print(type(d), d)  # Flase
+print(type(a), a)  # <class 'bool'> True
+print(type(b), b)  # <class 'bool'> False
+print(type(c), c)  # <class 'bool'> True
+print(type(d), d)  # <class 'bool'> False
 ```
 
 布尔类型是`int`类型的子类型，底层的本质是用`1`表示`True`，用`0`表示`False`。
@@ -1018,7 +1017,7 @@ print(3 > 9 and 3 / 0)  # False
 
 ```python
 print(2 - 2 and True) # 0
-print('' and True)
+print('' and True)  #（输出空行）
 print(True and 8 / 2)  # 4.0
 print(3 + 3 and 3 * 4) # 12
 ```
@@ -1137,7 +1136,7 @@ num2 = 0o1034
 num3 = 0x1cf
 
 # Python 在对上面的 num1、num2、num3进行计算、打印等操作时，会自动将其转为十进制
-print(num1, num2, num3)  # 25  540  463
+print(num1, num2, num3)  # 25 540 463
 print(num1 + 1)  # 26
 print(str(num2)) # 540
 print(num3 > 400) # True

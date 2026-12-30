@@ -368,7 +368,7 @@ if __name__ == '__main__':
     # 等操作系统彻底终止掉了p1进程
     p1.join()
     # 看一下p1进程是否“活着”
-    print(p1.is_alive())
+    print(p1.is_alive())  # False
 
     print('我是主进程中的【最后一行】打印')
 ```
@@ -473,7 +473,7 @@ if __name__ == "__main__":
 
     p1.join()
     p2.join()
-    print('主进程中的【最后一行】代码', num, names)
+    print('主进程中的【最后一行】代码', num, names)  # 主进程中的【最后一行】代码 100 []
 ```
 
 验证代码 2：
@@ -505,7 +505,7 @@ if __name__ == "__main__":
 
     p1.join()
     p2.join()
-    print('主进程中的【最后一行】代码', num, names)
+    print('主进程中的【最后一行】代码', num, names)  # 主进程中的【最后一行】代码 100 []
 ```
 
 注意：
@@ -540,41 +540,43 @@ q1.put(30)
 value1 = q1.get()
 value2 = q1.get()
 value3 = q1.get()
-print(value1)
-print(value2)
-print(value3)
+print(value1)  # 10
+print(value2)  # 20
+print(value3)  # 30
 
 # 3️⃣empty方法：判断队列是否为空
 result = q1.empty()
-print(result)
+print(result)  # True
 
 # 4️⃣full方法：判断队列是否已满
 q1.put(10)
 q1.put(20)
 q1.put(30)
 result = q1.full()
-print(result)
+print(result)  # False
 
 q2.put(100)
 q2.put(200)
 q2.put(300)
 result = q2.full()
-print(result)
+print(result)  # True
 
 # 5️⃣qsize方法：获取队列长度
 q1.put(10)
 q1.put(20)
 q1.put(30)
 result = q1.qsize()
-print(result)
+print(result)  # 6
 
 # 6️⃣队列具备等待模式
-q2.put(100)
-q2.put(200)
-q2.put(300)
+# 注意：q2 在前面已经放满3个元素（容量为3），且当前在单进程中运行（没有消费者取数据）。
+# 下面无 timeout 的满队列 put / 空队列 get 会永久阻塞，因此先注释掉，避免后续 timeout 示例无法执行。
+# q2.put(100)
+# q2.put(200)
+# q2.put(300)
 
 # (1).当队列已满，继续 put，就会进入等待模式，等别人调用get方法，取走一个元素
-q2.put(400)
+# q2.put(400)  # 无消费者取元素时会永久阻塞在此处，取消注释可观察阻塞现象
 print('放入完毕')
 
 # (2).当队列已满，执行：put(元素, timeout=秒数)，就会等待指定秒数。
@@ -591,8 +593,8 @@ q2.get()
 q2.get()
 q2.get()
 
-# (1).当队列已空，继续 get，就会进入等待模式。x
-q2.get()
+# (1).当队列已空，继续 get，就会进入等待模式。
+# q2.get()  # 无生产者放入元素时会永久阻塞在此处，取消注释可观察阻塞现象
 
 # (2).当队列已空，执行 get(timeout=秒数)，就会等待指定秒数。
 q2.get(timeout=3)
@@ -606,6 +608,8 @@ q2.get(block=False)
 通过多进程演示：当队列满了以后，再次`put`会等待，当有人从队列中取出元素后，`put`会继续。
 
 ```python
+import time
+from multiprocessing import Process, Queue
 def test(q):
     time.sleep(3)
     result = q.get()
@@ -619,7 +623,7 @@ if __name__ == '__main__':
     # put两次，把队列填满
     q.put('尚硅谷')
     q.put('atguigu')
-    print(f'队列是否已满：{q.full()}')
+    print(f'队列是否已满：{q.full()}')  # 队列是否已满：True
 
     # 创建子进程p1
     p1 = Process(target=test, args=(q, ))
@@ -630,8 +634,8 @@ if __name__ == '__main__':
     q.put('hello')
 
     print('目前队列中有的元素是：')
-    print(q.get())
-    print(q.get())
+    print(q.get())  # atguigu
+    print(q.get())  # hello
 ```
 
 ## 使用 Queue 实现进程通信
@@ -682,6 +686,7 @@ Pipe 就像一根“水管”，一头负责发送，另一头负责接收。
 1️⃣ **创建管道**
 
 ```python
+from multiprocessing import Pipe
 # Pipe() 会返回两个连接对象，它们分别代表管道的两端。
 # duplex用于控制管道为单向还是双向，True表示双向，False表示单向
 con1, con2 = Pipe(duplex=True)
@@ -780,6 +785,9 @@ if __name__ == '__main__':
 1️⃣**创建『进程池执行器』、使用 submit 方法提交任务、使用 shutdown 方法等待任务完成。**
 
 ```python
+import time
+import os
+from concurrent.futures import ProcessPoolExecutor
 def work(n):
     print(f'work正在执行任务{n}.........{os.getpid()}')
     time.sleep(1)
@@ -805,6 +813,9 @@ if __name__ == '__main__':
 2️⃣**获取子进程执行后的返回结果（Future类的实例对象 + result方法）**
 
 ```python
+import time
+import os
+from concurrent.futures import ProcessPoolExecutor
 def work(n):
     print(f'work正在执行任务{n}.........{os.getpid()}')
     time.sleep(1)
@@ -840,6 +851,9 @@ if __name__ == '__main__':
 3️⃣**使用 ****`as_completed`****：按“完成顺序”获取结果**
 
 ```python
+import time
+import os
+from concurrent.futures import ProcessPoolExecutor, as_completed
 def work(n):
     print(f'work正在执行任务{n}.........{os.getpid()}')
     if n == 1:
@@ -871,6 +885,9 @@ if __name__ == '__main__':
 4️⃣**使用 ****`add_done_callback`**** 方法，为任务添加完成时的回调函数。**
 
 ```python
+import time
+import os
+from concurrent.futures import ProcessPoolExecutor
 def work(n):
     print(f'work正在执行任务{n}.........{os.getpid()}')
     if n == 1:
@@ -906,6 +923,9 @@ if __name__ == '__main__':
 > map方法会把这一批任务提交到进程池里执行，它会立刻返回一个生成器，真正的阻塞发生在：生成器取结果时，如 list(result)
 
 ```python
+import time
+import os
+from concurrent.futures import ProcessPoolExecutor
 def work(n):
     print(f'work正在执行任务{n}.........{os.getpid()}')
     if n == 1:
@@ -923,7 +943,7 @@ if __name__ == '__main__':
     # 通过 map 方法批量提交任务（结果按照提交的顺序来）
     results = executor.map(work, [1, 2, 3, 4, 5, 6, 7])
     # 获取 results 生成器中的内容
-    print(list(results))
+    print(list(results))  # ['我是任务1的结果', '我是任务2的结果', '我是任务3的结果', '我是任务4的结果', '我是任务5的结果', '我是任务6的结果', '我是任务7的结果']
     # 等所有任务都完成
     executor.shutdown(wait=True)
     print('---------end-------------')
@@ -932,6 +952,9 @@ if __name__ == '__main__':
 6️⃣**使用 `with`：进程池的“自动回收”写法，离开 `with` 代码块时自动执行 `shutdown(wait=True)`**
 
 ```python
+import time
+import os
+from concurrent.futures import ProcessPoolExecutor
 def work(n):
     print(f'work正在执行任务{n}.........{os.getpid()}')
     if n == 1:
@@ -949,7 +972,7 @@ if __name__ == '__main__':
         # 通过 map 方法批量提交任务（结果按照提交的顺序来）
         results = executor.map(work, [1, 2, 3, 4, 5, 6, 7])
         # 获取 results 生成器中的内容
-        print(list(results))
+        print(list(results))  # ['我是任务1的结果', '我是任务2的结果', '我是任务3的结果', '我是任务4的结果', '我是任务5的结果', '我是任务6的结果', '我是任务7的结果']
     print('---------end-------------')
 ```
 
@@ -1066,6 +1089,9 @@ if __name__ == '__main__':
 1️⃣**创建『线程池执行器』、使用 ****`submit`**** 方法提交任务、使用 ****`shutdown`**** 方法等待任务完成。**
 
 ```python
+import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock, get_native_id
 def work(n, lock):
     with lock:
         print(f'work正在执行任务{n}.........{get_native_id()}')
@@ -1094,6 +1120,9 @@ if __name__ == '__main__':
 2️⃣**获取子线程执行后的返回结果（****`Future`**** 类的实例对象 +****`result`**** 方法）**
 
 ```python
+import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock, get_native_id
 def work(n, lock):
     with lock:
         print(f'work正在执行任务{n}.........{get_native_id()}')
@@ -1119,6 +1148,9 @@ if __name__ == '__main__':
 3️⃣**使用 ****`as_completed`****：按“完成顺序”获取结果**
 
 ```python
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import RLock, get_native_id
 def work(n, lock):
     with lock:
         print(f'work正在执行任务{n}.........{get_native_id()}')
@@ -1153,6 +1185,9 @@ if __name__ == '__main__':
 4️⃣**使用 ****`add_done_callback`**** 方法，为任务添加完成时的回调函数**
 
 ```python
+import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock, get_native_id
 def work(n, lock):
     with lock:
         print(f'work正在执行任务{n}.........{get_native_id()}')
@@ -1191,6 +1226,9 @@ if __name__ == '__main__':
 > map方法会把这一批任务提交到线程池里执行，它会立刻返回一个生成器，真正的阻塞发生在：生成器取结果时，如 list(result)
 
 ```python
+import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock, get_native_id
 def work(n, lock):
     with lock:
         print(f'work正在执行任务{n}.........{get_native_id()}')
@@ -1211,7 +1249,7 @@ if __name__ == '__main__':
     # 使用map方法批量提交任务
     result = executor.map(work, [1, 2, 3, 4, 5, 6, 7], [lock]*7)
     # 打印最终的结果
-    print(list(result))
+    print(list(result))  # ['任务1的结果', '任务2的结果', '任务3的结果', '任务4的结果', '任务5的结果', '任务6的结果', '任务7的结果']
     # 阻塞主线程，等待线程池中所有任务执行完毕。
     executor.shutdown(wait=True)
     print('---------end-------------')
@@ -1220,6 +1258,9 @@ if __name__ == '__main__':
 6️⃣**使用 `with`：线程池的“自动回收”写法，离开 `with` 代码块时自动执行 `shutdown(wait=True)`**
 
 ```python
+import time
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock, get_native_id
 def work(n, lock):
     with lock:
         print(f'work正在执行任务{n}.........{get_native_id()}')
@@ -1239,7 +1280,7 @@ if __name__ == '__main__':
         # 使用map方法批量提交任务
         result = executor.map(work, [1, 2, 3, 4, 5, 6, 7], [lock]*7)
         # 打印最终的结果
-        print(list(result))
+        print(list(result))  # ['任务1的结果', '任务2的结果', '任务3的结果', '任务4的结果', '任务5的结果', '任务6的结果', '任务7的结果']
     print('---------end-------------')
 ```
 
@@ -1342,7 +1383,7 @@ def cpu_task(n):
         total += i * i
     return total
 
-if __name__ == '_main_':
+if __name__ == '__main__':
     print('===== 多进程完成【CPU密集型任务】=====')
     start = time.time()
     #开启四个进程进行计算

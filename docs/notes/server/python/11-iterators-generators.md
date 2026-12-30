@@ -28,7 +28,6 @@ def test():
 
 for item in test:
     print(item)
-endregion
 ```
 
 可迭代对象都拥有`__iter__`方法。
@@ -45,11 +44,11 @@ names.__iter__()
 citys.__iter__()
 msg.__iter__()
 
-print(hasattr(names, '__iter__'))
-print(hasattr(citys, '__iter__'))
-print(hasattr(msg, '__iter__'))
-print(hasattr(age, '__iter__'))
-print(hasattr(test, '__iter__'))
+print(hasattr(names, '__iter__'))  # True
+print(hasattr(citys, '__iter__'))  # True
+print(hasattr(msg, '__iter__'))  # True
+print(hasattr(age, '__iter__'))  # False
+print(hasattr(test, '__iter__'))  # False
 ```
 
 ### 2️⃣迭代器（iterator）
@@ -82,9 +81,9 @@ print(iter(msg))
 ```python
 names = ['张三', '李四', '王五']
 it = iter(names)
-print(it.__next__())
-print(it.__next__())
-print(it.__next__())
+print(it.__next__())  # 张三
+print(it.__next__())  # 李四
+print(it.__next__())  # 王五
 print(it.__next__())
 
 print(next(it))
@@ -157,9 +156,9 @@ it2 = iter(names)
 print(it1)
 print(it2)
 
-print(next(it1))
-print(next(it1))
-print(next(it1))
+print(next(it1))  # 张三
+print(next(it1))  # 李四
+print(next(it1))  # 王五
 print(next(it1)) # 此行代码会抛出异常，因为此时迭代器已经被耗尽了
 
 # 如想重新依次获取元素，需要使用新的迭代器it2
@@ -363,15 +362,21 @@ def fibo(total):
 > 分别运行如下两段代码后，会发现迭代器实现明显节约内存。
 
 ```python
+import tracemalloc
+
 tracemalloc.start()
-f1 = Fibo(0)
+# 迭代器惰性求值，边生成边消费，不需要在内存中保存完整的结果列表
+s = sum(Fibo(100000))
 m = tracemalloc.get_traced_memory()[1]
 print(f'内存占用是：{m / 1024 / 1024}MB')
 ```
 
 ```python
+import tracemalloc
+
 tracemalloc.start()
-f1 = fibo(0)
+# 列表推导一次性生成10万个元素并保存在内存中
+l = fibo(100000)
 m = tracemalloc.get_traced_memory()[1]
 print(f'内存占用是：{m / 1024 / 1024}MB')
 ```
@@ -425,13 +430,13 @@ def demo():
 
 d = demo()
 r1 = next(d)
-print(r1)
+print(r1)  # 我是第1个yield所返回的数据
 r2 = next(d)
-print(r2)
+print(r2)  # 我是第2个yield所返回的数据
 try:
     next(d)
 except StopIteration as e:
-    print(e)
+    print(e)  # 尚硅谷
 ```
 
 生成器对象是一种特殊的迭代器（本质是通过`yield`自动实现了迭代器协议）
@@ -450,12 +455,12 @@ def demo():
 
 d = demo()
 # 验证：生成器对象d，和迭代器一样，也拥有：__iter__  和 __next__ 方法
-print(hasattr(d, '__iter__'))
-print(hasattr(d, '__next__'))
+print(hasattr(d, '__iter__'))  # True
+print(hasattr(d, '__next__'))  # True
 
 # 验证：生成器对象的__iter__方法，和迭代器一样，返回的也是自身
 result = iter(d)
-print(result == d)
+print(result == d)  # True
 
 # for循环遍历生成器
 for item in d:
@@ -474,7 +479,6 @@ while True:
 `yield`也能写在循环里
 
 ```python
-region
 def create_car(total):
     for index in range(1, total + 1):
         yield f'我是第{index}台车'
@@ -484,19 +488,18 @@ cars = create_car(5)
 
 # 调用一次cars的__next__方法，就会得到一台车
 c1 = next(cars)
-print(c1)
+print(c1)  # 我是第1台车
 c2 = next(cars)
-print(c2)
+print(c2)  # 我是第2台车
 c3 = next(cars)
-print(c3)
+print(c3)  # 我是第3台车
 c4 = next(cars)
-print(c4)
+print(c4)  # 我是第4台车
 c5 = next(cars)
-print(c5)
+print(c5)  # 我是第5台车
 
 for car in cars:
     print(car)
-endregion
 ```
 
 `yield from`能把一个『可迭代对象』里的东西依次`yield`出去。(替代：`for + yield`)
@@ -508,13 +511,13 @@ def demo():
 
 d = demo()
 r1 = next(d)
-print(r1)
+print(r1)  # 10
 r2 = next(d)
-print(r2)
+print(r2)  # 20
 r3 = next(d)
-print(r3)
+print(r3)  # 30
 r4 = next(d)
-print(r4)
+print(r4)  # 40
 
 for item in d:
     print(item)
@@ -531,20 +534,20 @@ def demo():
     print('demo函数开始执行了')
     print(100)
     a = yield '我是第1个yield所返回的数据'
-    print(a)
+    print(a)  # 666
     b = yield '我是第2个yield所返回的数据'
-    print(b)
+    print(b)  # 888
     return '尚硅谷'
 
 d = demo()
 r1 = next(d) # 此处等价于 d.send(None)
-print(r1)
+print(r1)  # 我是第1个yield所返回的数据
 r2 = d.send(666)
-print(r2)
+print(r2)  # 我是第2个yield所返回的数据
 try:
     d.send(888)
 except StopIteration as e:
-    print(e)
+    print(e)  # 尚硅谷
 ```
 
 ### 3️⃣生成器的应用
@@ -614,7 +617,7 @@ def fibo(total):
 f1 = fibo(10)
 
 result = set(f1)
-print(result)
+print(result)  # {1, 2, 3, 34, 5, 8, 13, 21, 55}
 ```
 
 ### 4️⃣生成器表达式
@@ -630,7 +633,7 @@ nums = [10, 20, 30, 40]
 
 # 列表推导式
 result1 = [n * 2 for n in nums]
-print(result1)
+print(result1)  # [20, 40, 60, 80]
 
 # 生成器表达式（和列表推导式很像，不要搞混）
 result2 = (n * 2 for n in nums)

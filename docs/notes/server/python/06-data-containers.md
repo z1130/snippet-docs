@@ -188,7 +188,7 @@ print(result) # 20
 # 方式二：通过列表的remove方法，删除列表中第一次出现的指定值
 nums = [10, 20, 10, 40, 50]
 nums.remove(10)
-print(nums)
+print(nums)  # [20, 10, 40, 50]
 ```
 
 **方式3：** 使用：`列表.clear()`，删除列表中所有的元素（变成一个空列表）。
@@ -197,7 +197,7 @@ print(nums)
 # 方式三：通过列表的clear方法，删除列表中所有的元素（清空列表）
 nums = [10, 20, 10, 40, 50]
 nums.clear()
-print(nums)  # [20, 10, 40, 50]
+print(nums)  # []
 ```
 
 **方式4：** 使用：`del 列表[下标]`，删除指定位置的元素。
@@ -272,13 +272,13 @@ print(nums)  # [32, 30, 23, 17, 11]
 # 4.2 若列表中的元素：既有数字，又有字符串，那就会报错。
 nums = [23, 11, 32, 30, 17, '尚硅谷']
 nums.sort()
-print(nums) # [23, 11, 32, 30, 17, '尚硅谷']
+print(nums) # 上一行 sort() 会抛出 TypeError，不会执行到此处
 
 # 4.3 若列表中的元素：都是字符串，则按照字符串的 Unicode 编码大小进行排序
 msg_list = ['北京', '北硅谷', '北好']
 msg_list.sort()
 print(msg_list)  # ['北京', '北好', '北硅谷']
-print(ord('京'), ord('好'), ord('硅'))  # ['北京', '北好', '北硅谷']
+print(ord('京'), ord('好'), ord('硅'))  # 20140 22909 30789
 
 # 备注：所有的列表方法，都只作用于“当前层”的元素（浅层操作），不会自动进入嵌套的“里层”结构中。
 ```
@@ -549,14 +549,14 @@ print(t1[-1]) # 11
 ```python
 # 元组中的元素，不可修改
 t1 = (28, 67, 21, 67, 11)
-t1[0] = 100
+# t1[0] = 100  # 报错演示：元组元素不可修改（取消注释测试 TypeError）
 
 # 元组中的元素，不可修改，但元组中如果存放了可变类型（列表），那可变类型中的内容仍可修改
-t2 = (28, 67, 21, 67, 11, [100, 200, 300, ('你好', '尚硅谷')])
-t2[5] = 400
+t2 = (28, 67, 21, 67, 11, [100, 200, 300, ['你好', '尚硅谷']])
+# t2[5] = 400  # 报错演示：不能直接给元组元素赋值
 t2[5][2] = 400
 t2[5][3][0] = 'hello'
-print(t2)
+print(t2)  # (28, 67, 21, 67, 11, [100, 200, 400, ['hello', '尚硅谷']])
 ```
 
 ### 元组的常用方法
@@ -706,10 +706,10 @@ print(msg[-1]) # u
 ```python
 # 字符串中的字符，不可修改
 msg = 'welcome to atguigu'
-msg[0] = 'a'
+# msg[0] = 'a'  # 报错演示：字符串中的字符不可修改
 
 # 字符串不能嵌套
-msg = 'welcome to'hello' atguigu'
+# msg = 'welcome to'hello' atguigu'  # 错误写法：单引号未配对（会导致整个代码块语法错误）
 msg = 'welcome to"hello" atguigu'
 msg = 'welcome to\'hello\' atguigu'
 ```
@@ -853,7 +853,7 @@ print(list2)  # [20, 40, 60, 80]
 
 list1 = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 list2 = list1[1:8:3]
-print(list2)  # [20, 40, 60, 80]
+print(list2)  # [20, 50, 80]
 
 list1 = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 list2 = list1[::]  # [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
@@ -893,7 +893,7 @@ print(tuple2)  # (10, 20, 30, 40, 50)
 # 对字符串进行切片
 msg1 = 'welcome to atguigu'
 msg2 = msg1[2:9:2]
-print(msg2)  # (10, 20, 30, 40, 50)
+print(msg2)  # loet
 ```
 
 ## 序列的其他操作
@@ -999,7 +999,7 @@ print(type(s2), s2)  # <class 'dict'> {}
 s1 = frozenset({10, 20, 20, 30, 40, 40, 50, 60, 60, 70, 80, 90, 100})
 s2 = frozenset({'你好', 'hello', '你好', 'atguigu', '北京'})
 s3 = frozenset({10, '你好', True, 1, 12.4})
-print(type(s1), s1)
+print(type(s1), s1)  # <class 'frozenset'> frozenset({100, 70, 40, 10, 80, 50, 20, 90, 60, 30})
 print(type(s2), s2)
 print(type(s3), s3)
 
@@ -1007,13 +1007,13 @@ print(type(s3), s3)
 s1 = frozenset([10, 20, 30, 40, 50])
 s2 = frozenset((10, 20, 30, 40, 50))
 s3 = frozenset('hello')
-print(type(s1), s1)
-print(type(s2), s2)
+print(type(s1), s1)  # <class 'frozenset'> frozenset({40, 10, 50, 20, 30})
+print(type(s2), s2)  # <class 'frozenset'> frozenset({40, 10, 50, 20, 30})
 print(type(s3), s3)
 
 # 定义空集合（不可变集合）
 s3 = frozenset()
-print(type(s3), s3)
+print(type(s3), s3)  # <class 'frozenset'> frozenset()
 ```
 
 3️⃣集合中不能嵌套【可变集合】，但可以嵌套【不可变集合】
@@ -1045,7 +1045,7 @@ print(s3)
 # add方法：向集合中添加元素
 s1 = {10, 20, 30, 40, 50}
 s1.add(60)
-print(s1)
+print(s1)  # {50, 20, 40, 10, 60, 30}
 ```
 
 **方式2：** 使用`集合.update(元素)`，向集合中批量添加元素（接收可迭代对象），无返回值。
@@ -1057,7 +1057,7 @@ s1.update([60, 70])
 s1.update((80, 90))
 s1.update({100, 200})
 s1.update(range(300, 308))
-print(s1)
+print(s1)  # {70, 200, 10, 80, 20, 90, 30, 100, 40, 300, 301, 302, 303, 304, 305, 50, 306, 307, 60}
 ```
 
 2️⃣**删除**
@@ -1068,7 +1068,7 @@ print(s1)
 # remove方法：从集合中移除元素（移除不存在的元素，会报错）
 s1 = {10, 20, 30, 40, 50}
 s1.remove(20)
-print(s1)
+print(s1)  # {50, 40, 10, 30}
 ```
 
 **方式2：** 使用`集合.discard(元素)`，从集合中移除指定元素（若元素不存在，不会报错），无返回值。
@@ -1077,7 +1077,7 @@ print(s1)
 # discard方法：从集合中移除元素（移除不存在的元素，不会报错）
 s1 = {10, 20, 30, 40, 50}
 s1.discard(80)
-print(s1)
+print(s1)  # {50, 20, 40, 10, 30}
 ```
 
 **方式3：** 使用`集合.pop()`，从集合中移除一个任意元素，返回值：移除的那个元素。
@@ -1097,7 +1097,7 @@ print(result)
 # clear方法：清空集合
 s1 = {10, 20, 30, 40, 50}
 s1.clear()
-print(s1)
+print(s1)  # set()
 ```
 
 3️⃣**修改**
@@ -1113,7 +1113,7 @@ print(s1)
 s1 = {10, 20, 30, 40, 50}
 s1.remove(20)
 s1.add(66)
-print(s1)
+print(s1)  # {50, 66, 40, 10, 30}
 ```
 
 4️⃣**查询**
@@ -1146,9 +1146,9 @@ print(result)
 s1 = {10, 20, 30, 40, 50}
 s2 = {30, 40, 50, 60, 70}
 result = s1.difference(s2)
-print(s1)
-print(s2)
-print(result)
+print(s1)  # {50, 20, 40, 10, 30}
+print(s2)  # {50, 70, 40, 60, 30}
+print(result)  # {10, 20}
 ```
 
 2️⃣使用`集合A.difference_update(集合B)`，从集合A中，删除集合B中存在的元素。
@@ -1159,8 +1159,8 @@ print(result)
 s1 = {10, 20, 30, 40, 50}
 s2 = {30, 40, 50, 60, 70}
 s1.difference_update(s2)
-print(s1)
-print(s2)
+print(s1)  # {20, 10}
+print(s2)  # {50, 70, 40, 60, 30}
 ```
 
 3️⃣使用`集合A.union(集合B)`，合并两个集合，集合A 和 集合B 都不变，返回的是一个新的集合。
@@ -1171,9 +1171,9 @@ print(s2)
 s1 = {10, 20, 30, 40, 50}
 s2 = {30, 40, 50, 60, 70}
 result = s2.union(s1)
-print(s1)
-print(s2)
-print(result)
+print(s1)  # {50, 20, 40, 10, 30}
+print(s2)  # {50, 70, 40, 60, 30}
+print(result)  # {70, 40, 10, 50, 20, 60, 30}
 ```
 
 4️⃣使用`集合A.issubset(集合B)`，判断集合A是否为集合B的子集，返回值为布尔值。
@@ -1186,7 +1186,7 @@ s1 = {10, 20, 30, 40, 50}
 s2 = {30, 40, 50, 60, 70}
 s3 = {30, 40, 50}
 result = s3.issubset(s1)
-print(result)
+print(result)  # True
 ```
 
 5️⃣使用`集合A.issuperset(集合B)`，判断集合A是否是集合B的超集，返回值为布尔值。
@@ -1199,7 +1199,7 @@ s1 = {10, 20, 30, 40, 50}
 s2 = {30, 40, 50, 60, 70}
 s3 = {30, 40, 50}
 result = s1.issuperset(s3)
-print(result)
+print(result)  # True
 ```
 
 6️⃣使用`集合A.isdisjoint(集合B)`，判断集合A和集合B是否没有交集，返回值为布尔值。
@@ -1212,7 +1212,7 @@ s1 = {10, 20, 30, 40, 50}
 s2 = {30, 40, 50, 60, 70}
 s3 = {80, 90}
 result = s1.isdisjoint(s2)
-print(result)
+print(result)  # False
 
 ```
 
@@ -1226,19 +1226,19 @@ s2 = {40, 50, 60, 70, 80, 90}
 
 # 并集
 result = s1 | s2
-print(result)
+print(result)  # {70, 40, 10, 80, 50, 20, 90, 60, 30}
 
 # 交集
 result = s1 & s2
-print(result)
+print(result)  # {40, 50, 60}
 
 # 差集
 result = s1 - s2
-print(result)
+print(result)  # {10, 20, 30}
 
 # 对称差集
 result = s1 ^ s2
-print(result)
+print(result)  # {70, 10, 80, 20, 90, 30}
 ```
 
 ### 集合的循环遍历
@@ -1287,7 +1287,7 @@ for item in s1:
 ```python
 # 定义有内容的字典
 d1 = {'张三': 72, '李四': 60, '王五': 85}
-print(type(d1), d1)
+print(type(d1), d1)  # <class 'dict'> {'张三': 72, '李四': 60, '王五': 85}
 ```
 
 字典中的 key 不能重复，若出现重复，则后写的会覆盖之前写的。
@@ -1295,7 +1295,7 @@ print(type(d1), d1)
 ```python
 # 字典中的key不能重复，若出现重复，则后写的会覆盖之前写的
 d1 = {'张三': 72, '李四': 60, '王五': 85, '张三': 99}
-print(d1)
+print(d1)  # {'张三': 99, '李四': 60, '王五': 85}
 ```
 
 定义空字典
@@ -1304,8 +1304,8 @@ print(d1)
 # 定义空字典
 d1 = {}
 d2 = dict()
-print(type(d1), d1)
-print(type(d2), d2)
+print(type(d1), d1)  # <class 'dict'> {}
+print(type(d2), d2)  # <class 'dict'> {}
 ```
 
 字典中的 key 必须是不可变类型，但 value 可以是任意类型。
@@ -1359,7 +1359,7 @@ print(student_dict)
 # 新增
 d1 = {'张三': 72, '李四': 60, '王五': 85}
 d1['赵六'] = 100
-print(d1)
+print(d1)  # {'张三': 72, '李四': 60, '王五': 85, '赵六': 100}
 ```
 
 **2️⃣删除**
@@ -1370,22 +1370,22 @@ d1 = {'张三': 72, '李四': 60, '王五': 85}
 
 # 删除指定key所对应的那组键值对
 del d1['张三']
-print(d1)
+print(d1)  # {'李四': 60, '王五': 85}
 
 # 删除指定key所对应的那组键值对，并返回这个key所对应的值
-result = d1.pop('张三')
-print(d1)
-print(result)
+result = d1.pop('李四')
+print(d1)  # {'王五': 85}
+print(result)  # 60
 
 # pop方法可以设置默认值
 # 默认值可以保证：当要删除的key不存在的情况下，程序不会报错，并且返回这个默认值
 result = d1.pop('奥特曼', '删除失败！')
-print(d1)
-print(result)
+print(d1)  # {'王五': 85}
+print(result)  # 删除失败！
 
 # 清空字典
 d1.clear()
-print(d1)
+print(d1)  # {}
 ```
 
 **3️⃣修改**
@@ -1395,11 +1395,11 @@ d1 = {'张三': 72, '李四': 60, '王五': 85}
 
 # 修改的写法，与新增的写法一样，若字典中有对应的key，就是修改；若没有，就是新增
 d1['张三'] = 97
-print(d1)
+print(d1)  # {'张三': 97, '李四': 60, '王五': 85}
 
 # 批量修改
 d1.update({'李四': 40, '王五': 67})
-print(d1)
+print(d1)  # {'张三': 97, '李四': 40, '王五': 67}
 ```
 
 **4️⃣查询**
@@ -1426,8 +1426,8 @@ d1 = {'张三': 72, '李四': 60, '王五': 85}
 
 # keys方法的返回值不是list，而是一种叫做dict_keys的类型
 result = d1.keys()
-print(result)
-print(type(result))
+print(result)  # dict_keys(['张三', '李四', '王五'])
+print(type(result))  # <class 'dict_keys'>
 
 # dict_keys和列表类似，可以被遍历，但要注意的是：它不能通过下标访问元素
 for item in result:
@@ -1447,8 +1447,8 @@ print(type(l1))
 d1 = {'张三': 72, '李四': 60, '王五': 85}
 # values方法的返回值类型是：dict_values，它的特点和dict_keys一样
 result = d1.values()
-print(result)
-print(type(result))
+print(result)  # dict_values([72, 60, 85])
+print(type(result))  # <class 'dict_values'>
 ```
 
 3️⃣使用`items`方法，获取字典中所有的键值对（每组键值对以元组的形式呈现）
@@ -1459,8 +1459,8 @@ d1 = {'张三': 72, '李四': 60, '王五': 85}
 
 # items方法返回的类型是：dict_items，它的特点也和dict_keys一样
 result = d1.items()
-print(result)
-print(type(result))
+print(result)  # dict_items([('张三', 72), ('李四', 60), ('王五', 85)])
+print(type(result))  # <class 'dict_items'>
 ```
 
 ### 字典的循环遍历
@@ -1514,29 +1514,29 @@ res1 = list(range(8))
 res2 = list('欢迎来到尚硅谷')
 res3 = list({10, 20, 30, 40, 50})
 res4 = list({'张三': 75, '李四': 60, '王五':85}.items())
-print(type(res1), res1)
-print(type(res2), res2)
-print(type(res3), res3)
-print(type(res4), res4)
+print(type(res1), res1)  # <class 'list'> [0, 1, 2, 3, 4, 5, 6, 7]
+print(type(res2), res2)  # <class 'list'> ['欢', '迎', '来', '到', '尚', '硅', '谷']
+print(type(res3), res3)  # <class 'list'> [50, 20, 40, 10, 30]
+print(type(res4), res4)  # <class 'list'> [('张三', 75), ('李四', 60), ('王五', 85)]
 
 # 2.tuple 函数：1.定义空元组。2.将【可迭代对象】转换为元组
 res1 = tuple(range(8))
 res2 = tuple('欢迎来到尚硅谷')
 res3 = tuple({10, 20, 30, 40, 50})
 res4 = tuple({'张三': 75, '李四': 60, '王五':85})
-print(type(res1), res1)
-print(type(res2), res2)
-print(type(res3), res3)
-print(type(res4), res4)
+print(type(res1), res1)  # <class 'tuple'> (0, 1, 2, 3, 4, 5, 6, 7)
+print(type(res2), res2)  # <class 'tuple'> ('欢', '迎', '来', '到', '尚', '硅', '谷')
+print(type(res3), res3)  # <class 'tuple'> (50, 20, 40, 10, 30)
+print(type(res4), res4)  # <class 'tuple'> ('张三', '李四', '王五')
 
 # 3.set 函数：1.定义空集合。2.将【可迭代对象】转换为集合
 res1 = set(range(8))
 res2 = set('欢迎来到尚硅谷')
 res3 = set({10, 20, 30, 40, 50})
 res4 = set({'张三': 75, '李四': 60, '王五':85})
-print(type(res1), res1)
+print(type(res1), res1)  # <class 'set'> {0, 1, 2, 3, 4, 5, 6, 7}
 print(type(res2), res2)
-print(type(res3), res3)
+print(type(res3), res3)  # <class 'set'> {50, 20, 40, 10, 30}
 print(type(res4), res4)
 
 
@@ -1548,10 +1548,10 @@ res4 = str({'张三': 75, '李四': 60, '王五':85})
 res5 = str(False)
 res6 = str(None)
 res7 = str(100)
-print(type(res1), res1)
+print(type(res1), res1)  # <class 'str'> range(0, 8)
 print(type(res2), res2)
-print(type(res3), res3)
-print(type(res4), res4)
+print(type(res3), res3)  # <class 'str'> {50, 20, 40, 10, 30}
+print(type(res4), res4)  # <class 'str'> {'张三': 75, '李四': 60, '王五': 85}
 print(type(res5), res5)
 print(type(res6), res6)
 print(type(res6), res6)
@@ -1564,8 +1564,8 @@ res2 = dict([('张三', 75), ('李四', 60), ('王五', 85)])
 res3 = dict((('张三', 75), ('李四', 60), ('王五', 85)))
 res4 = dict({('张三', 75), ('李四', 60), ('王五', 85)})
 print(type(res1), res1)
-print(type(res2), res2)
-print(type(res3), res3)
+print(type(res2), res2)  # <class 'dict'> {'张三': 75, '李四': 60, '王五': 85}
+print(type(res3), res3)  # <class 'dict'> {'张三': 75, '李四': 60, '王五': 85}
 print(type(res4), res4)
 
 # 所有的数据容器，都支持【成员运算符】： in / not in  作用：判断某个“元素”是否在于容器中。

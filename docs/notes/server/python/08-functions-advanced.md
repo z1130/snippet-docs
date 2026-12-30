@@ -13,10 +13,10 @@ a3 = [10, 20, 30]   # a3是list类的实例对象
 def welcome():
     print('你好啊')
 
-print(type(a1))
-print(type(a2))
-print(type(a3))
-print(type(welcome))
+print(type(a1))  # <class 'int'>
+print(type(a2))  # <class 'str'>
+print(type(a3))  # <class 'list'>
+print(type(welcome))  # <class 'function'>
 ```
 
 上述代码中`welcome`函数的内存示意图：
@@ -32,7 +32,7 @@ def welcome():
 # 动态添加属性
 welcome.desc = "这是一个用于打招呼的函数"
 welcome.version = 1.0
-print(welcome.__dict__)
+print(welcome.__dict__)  # {'desc': '这是一个用于打招呼的函数', 'version': 1.0}
 
 # 调用函数
 welcome()
@@ -148,8 +148,8 @@ print(r2)      # -10
 # *args    ：打包所有的位置参数（会形成一个元组）
 # **kwargs ：打包所有的关键字参数（会形成一个字典）
 def show_info(*args, **kwargs):
-    print(args)
-    print(kwargs)
+    print(args)  # (10, 20, 30)
+    print(kwargs)  # {'name': '张三', 'age': 18}
 
 nums = (10, 20, 30)
 person = {'name': '张三', 'age': 18}
@@ -246,8 +246,8 @@ else:
     text = '未成年'
 
 # 条件表达式写法
-text = '成年' if age >= 18 else '未成年·'
-print(text)
+text = '成年' if age >= 18 else '未成年'
+print(text)  # 成年
 ```
 
 3️⃣ 什么时候适合用条件表达式？ —— 简单的二选一场景，可以让代码更紧凑。
@@ -306,8 +306,8 @@ calculate(lambda x, y: x - y, 30, 10)
 
 ```python
 is_adult = lambda age: '成年' if age >= 18 else '未成年'
-print(is_adult(18))
-print(is_adult(13))
+print(is_adult(18))  # 成年
+print(is_adult(13))  # 未成年
 ```
 
 ## 几个数据处理函数
@@ -322,19 +322,19 @@ print(is_adult(13))
 nums = [10, 20, 30, 40]
 # map函数的返回值是一个迭代器对象，需要我们自己去手动遍历，或者手动类型转换
 result = map(lambda x: x * 2, nums)
-print(list(result))
+print(list(result))  # [20, 40, 60, 80]
 print(nums)
 
 # 字符串转换
 names = ('python', 'java', 'js')
 result = map(lambda x: x.upper(), names)
-print(tuple(result))
+print(tuple(result))  # ('PYTHON', 'JAVA', 'JS')
 print(names)
 
 # 类型转换
 str_number = {'1', '2', '3'}
 result = map(int, str_number)
-print(set(result))
+print(set(result))  # {1, 2, 3}
 print(str_number)
 
 # 注意点：
@@ -344,7 +344,7 @@ print(str_number)
 
 nums = [10, 20, 30, 40]
 result = list(map(lambda x: x * 2, nums))
-print(result)
+print(result)  # [20, 40, 60, 80]
 print(result)
 print(result)
 print(result)
@@ -359,7 +359,7 @@ print(result)
 # 筛选数值
 nums = [10, 20, 30, 40, 50]
 result = filter(lambda n: n > 30, nums)
-print(list(result))
+print(list(result))  # [40, 50]
 print(nums)
 
 # 筛选成年人
@@ -377,7 +377,7 @@ print(list(result))
 # 过滤一下非法字符串
 names = ['张三', '', '李四', None, '王五']
 result = filter(lambda n: n, names)
-print(list(result))
+print(list(result))  # ['张三', '李四', '王五']
 
 # 注意点
 # 1.延迟执行：filter不会立刻筛选，只有在“需要结果”时才执行。
@@ -387,7 +387,7 @@ print(list(result))
 # filter函数的特殊用法：如果不传递过滤函数，那么自动会过滤掉“假值”
 data = [0, 1, '', 'hello', [], (), 5]
 result = filter(None, data)
-print(list(result))
+print(list(result))  # [1, 'hello', 5]
 ```
 
 ### sorted 函数
@@ -399,12 +399,12 @@ print(list(result))
 # 数字排序
 nums = [30, 40, 20, 10]
 result = sorted(nums, reverse=True)
-print(result)
+print(result)  # [40, 30, 20, 10]
 
 # 按照字符串的长度去排序
 names = ['python', 'sql', 'java']
 result = sorted(names, key=len, reverse=True)
-print(result)
+print(result)  # ['python', 'java', 'sql']
 
 # 根据字典中的某个字段进行排序
 persons = [
@@ -421,8 +421,8 @@ print(result)
 # 我们之前讲的max函数、min函数，也可以传递key参数，用于设置筛选依据
 result1 = max(persons, key=lambda p: p['age'])
 result2 = min(persons, key=lambda p: p['age'])
-print(result1)
-print(result2)
+print(result1)  # {'name': '李华', 'age': 20, 'gender': '女'}
+print(result2)  # {'name': '张三', 'age': 15, 'gender': '男'}
 ```
 
 ### reduce 函数
@@ -442,12 +442,12 @@ from functools import reduce
 # 数值统计
 nums = [1, 2, 3, 4, 5]
 result = reduce(lambda a, b: a + b, nums, 10)
-print(result)
+print(result)  # 25
 
 # 字符串拼接
 str_list = ['ab', 'cd', 'ef']
 result = reduce(lambda a, b: a + b, str_list)
-print(result)
+print(result)  # abcdef
 ```
 
 ## 列表推导式
@@ -461,30 +461,30 @@ print(result)
 # 方式一：用map函数
 nums = [10, 20, 30, 40]
 result = list(map(lambda n: n * 2, nums))
-print(result)
+print(result)  # [20, 40, 60, 80]
 
 # 方式二：使用for循环结合append方法
 nums = [10, 20, 30, 40]
 result = []
 for n in nums:
     result.append(n * 2)
-print(result)
+print(result)  # [20, 40, 60, 80]
 
 # 方式三：使用列表推导式(列表推导式就是上面 for + append 的简写形式)
 nums = [10, 20, 30, 40]
 result = [n * 2 for n in nums]
-print(result)
+print(result)  # [20, 40, 60, 80]
 
 # 带条件的列表推导式
 nums = [10, 20, 30, 40]
 result = [n * 2 for n in nums if n > 20]
-print(result)
+print(result)  # [60, 80]
 
 # 字典推导式
 names = ['张三', '李四', '王五']
 scores = [60, 70, 80]
 result = {names[i]: scores[i] for i in range(len(names))}
-print(result)
+print(result)  # {'张三': 60, '李四': 70, '王五': 80}
 
 # 集合推导式
 names = ['张三', '李四', '王五']
@@ -626,8 +626,8 @@ nums1 = [10, 20, 30, [40, 50]]
 nums2 = copy.copy(nums1)
 nums2[3][0] = 99
 
-print(nums1[3][0])
-print(nums2[3][0])
+print(nums1[3][0])  # 99
+print(nums2[3][0])  # 99
 ```
 
 ![](./assets/1765148879265-cf4aa9c4-c796-45be-bd9d-515b2a2a07ef.webp)
@@ -643,8 +643,8 @@ nums1 = [10, 20, 30, [40, 50]]
 nums2 = copy.deepcopy(nums1)
 nums2[3][0] = 99
 
-print(nums1[3][0])
-print(nums2[3][0])
+print(nums1[3][0])  # 40
+print(nums2[3][0])  # 99
 ```
 
 ![](./assets/1765148910263-d5d0cdf6-5ced-40fa-8396-40db5b5027be.webp)
@@ -679,7 +679,7 @@ print(id(b))
 
 ```python
 import copy
-nums1 = (10, 20, 30, [40, 50])
+nums1 = (10, 20, 30, 40)
 # nums1元组中只包含不可变对象，即便调用deepcopy也不会深拷贝
 nums2 = copy.deepcopy(nums1)
 
@@ -854,7 +854,7 @@ def outer():
     num = 10
 
     def inner():
-        print(num)
+        print(num)  # 10
 
     return inner
 
@@ -886,7 +886,7 @@ def outer():
     def inner():
         nonlocal num
         num += 1
-        print(num)
+        print(num)  # 依次输出：11、12、13
 
     return inner
 
@@ -949,7 +949,7 @@ def outer():
     def inner():
         nonlocal num
         num += 1
-        print(num)
+        print(num)  # 依次输出：11、12、13、11
 
     return inner
 
@@ -1069,11 +1069,16 @@ def say_hello(func):
         return func(*args, **kwargs)
     return wrapper
 
+def add(x, y, z):
+    res = x + y + z
+    print(f'{x}和{y}和{z}相加的结果是：{res}')
+    return res
+
 # 调用say_hello装饰器，对add函数进行装饰，并得到装饰后的新函数
 add = say_hello(add)
 
 result = add(10, 20, 30)
-print(result)
+print(result)  # 60
 ```
 
 #### 3️⃣使用函数装饰器（语法糖 @）
@@ -1092,7 +1097,7 @@ def add(x, y, z):
     return res
 
 result1 = add(10, 20, 30)
-print(result1)
+print(result1)  # 60
 ```
 
 > 上述代码的执行流程：
@@ -1131,10 +1136,10 @@ def sub(x, y):
 
 # 测试代码
 result1 = add(10, 20, 30)
-print(result1)
+print(result1)  # 60
 
 result2 = sub(20, 10)
-print(result2)
+print(result2)  # 10
 ```
 
 #### 5️⃣多个函数装饰器一起使用
@@ -1168,7 +1173,7 @@ def add(x, y):
     return res
 
 result = add(10, 20)
-print(result)
+print(result)  # 30
 ```
 
 ### 类装饰器
@@ -1203,12 +1208,17 @@ class SayHello:
         return wrapper
 
 # 使用 SayHello 去装饰 add 函数（手动装饰）
+def add(x, y):
+    res = x + y
+    print(f'{x}和{y}相加的结果是{res}')
+    return res
+
 say = SayHello()
 add = say(add)
 
 # 调用装饰后的函数
 result = add(10, 20)
-print(result)
+print(result)  # 30
 ```
 
 #### 3️⃣使用类装饰器（语法糖 @）
@@ -1231,7 +1241,7 @@ def add(x, y):
 
 # 依然按照原本的方式调用，但调用的是被装饰后的新函数
 result = add(10, 20)
-print(result)
+print(result)  # 30
 ```
 
 #### 4️⃣带参数的类装饰器
@@ -1256,7 +1266,7 @@ def add(x, y):
     return res
 
 result = add(10, 20)
-print(result)
+print(result)  # 30
 ```
 
 #### 5️⃣多个类装饰器一起使用
@@ -1287,7 +1297,7 @@ def add(x, y):
     return res
 
 result = add(10, 20)
-print(result)
+print(result)  # 30
 ```
 
 ## 类型注解 vs 函数类型注解
@@ -1310,8 +1320,8 @@ result: None = None  # 语法上没有问题，但这么写没有意义
 
 ```python
 school: str
-print('*******', school)
 school = '尚硅谷'
+print('*******', school)
 ```
 
 > 备注：上述代码中，`school: str`并不是在定义变量，只是说明：如果未来有`school`变量，那应该是`str`类型。Python 执行到`school = '尚硅谷'`这句代码时，才会真正的定义`school`变量。

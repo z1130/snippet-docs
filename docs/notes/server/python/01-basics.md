@@ -105,11 +105,11 @@ print("Hello, world!")
 
 > 例如：下面的 Java 代码，可以输出`"Hello, world!"`
 
-```python
+```java
 public class Main {
-    public static void main(String[] args)
-System.out.println(1 + 1);
-}
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+    }
 }
 ```
 
